@@ -4,11 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Прописи по буквам и чистые шаблоны | Propisi.site</title>
-    
+
     <meta name="description" content="Скачать прописи букв русского алфавита и чистые листы разлиновки: узкая косая, сетка Мазиной, широкая линейка.">
     <link rel="icon" type="image/png" href="favicon.png">
 
-    <script type="text/javascript" >
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CZR66HH8ZK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CZR66HH8ZK');
+    </script>
+
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
        m[i].l=1*new Date();
        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
@@ -16,7 +26,10 @@
        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
        ym(106467293, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
     </script>
-    <noscript><div><img src="https://mc.yandex.ru/watch/106467293" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+
+    <!-- Yandex.RTB -->
+    <script>window.yaContextCb=window.yaContextCb||[]</script>
+    <script src="https://yandex.ru/ads/system/context.js" async></script>
 
     <style>
         :root {
@@ -44,7 +57,7 @@
             background-attachment: fixed;
         }
 
-        /* --- 1. ШАПКА (ТОЧНАЯ КОПИЯ ИЗ ГЕНЕРАТОРА/ДОСКИ) --- */
+        /* --- 1. ШАПКА --- */
         header {
             height: var(--header-h); background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(5px); border-bottom: 1px solid rgba(0,0,0,0.06);
@@ -52,7 +65,7 @@
             position: sticky; top: 0;
         }
         .header-container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
-        
+
         .logo { display: flex; align-items: center; text-decoration: none; }
         .logo img { height: 38px !important; width: auto !important; object-fit: contain; display: block; }
 
@@ -64,12 +77,12 @@
         main { flex: 1; padding: 40px 20px; max-width: 1000px; margin: 0 auto; width: 100%; box-sizing: border-box; }
 
         .section-title { text-align: center; margin-bottom: 30px; }
-        
-        h1 { 
-            font-size: 32px; font-weight: 800; background: #fff; display: inline-block; padding: 12px 25px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin: 0; 
+
+        h1 {
+            font-size: 32px; font-weight: 800; background: #fff; display: inline-block; padding: 12px 25px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin: 0;
             color: var(--text); letter-spacing: -0.02em;
         }
-        
+
         h2 { font-size: 18px; font-weight: 700; margin: 40px 0 20px; color: #333; padding-left: 12px; border-left: 4px solid var(--ink); text-transform: uppercase; letter-spacing: 0.5px; background: rgba(255,255,255,0.8); display: inline-block; border-radius: 0 8px 8px 0; }
 
         /* --- СЕТКА ШАБЛОНОВ --- */
@@ -83,6 +96,19 @@
         .template-card h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); }
         .template-card p { margin: 5px 0 0; font-size: 12px; color: #777; font-weight: 500; }
 
+        /* --- РЕКЛАМНЫЙ БЛОК РСЯ --- */
+        .ad-container {
+            width: 100%;
+            margin: 30px 0 0;
+            min-height: 90px;
+            max-height: 180px;
+            overflow: hidden;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
         /* --- СЕТКА БУКВ АЛФАВИТА --- */
         .alphabet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 12px; }
         .letter-card {
@@ -92,13 +118,13 @@
             transition: transform 0.2s, border-color 0.2s; border: 1px solid transparent;
         }
         .letter-card:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 8px 20px rgba(0,122,255,0.1); }
-        
-        .letter-big { 
-            font-size: 42px; 
-            font-weight: 400; 
-            color: var(--ink); 
+
+        .letter-big {
+            font-size: 42px;
+            font-weight: 400;
+            color: var(--ink);
             line-height: 1;
-            font-family: Georgia, "Times New Roman", serif; 
+            font-family: Georgia, "Times New Roman", serif;
             font-style: italic;
         }
         .letter-label { font-size: 10px; color: #999; text-transform: uppercase; font-weight: 600; margin-top: 5px; }
@@ -111,18 +137,15 @@
             border-top: 1px solid rgba(0,0,0,0.05); text-align: center; padding: 15px; z-index: 1100;
         }
 
-      @media (max-width: 900px), (max-height: 600px) {
-            /* Общий сброс для скролла */
+        @media (max-width: 900px), (max-height: 600px) {
             html, body { height: auto; overflow: auto; }
             main { display: block; padding: 40px 20px; max-height: none; }
-            
-            /* Возвращаем меню в шапку */
+
             header { height: auto; min-height: var(--header-h); padding-bottom: 12px; }
             .header-container, .container, .container-nav { height: auto; flex-direction: column; align-items: center; padding: 12px 15px; gap: 12px; }
             .top-menu, .menu { display: flex !important; flex-wrap: wrap; justify-content: center; gap: 8px; }
             .top-menu a, .menu a { font-size: 13px; padding: 8px 14px; border-radius: 8px; background: rgba(0, 122, 255, 0.08); border: 1px solid rgba(0, 122, 255, 0.1); }
-            
-            /* Фиксы контента под мобильные экраны */
+
             .cards-row { flex-direction: column; height: auto; max-height: none; gap: 15px; }
             .card { min-height: auto; padding: 20px; }
             .hero-block { margin-bottom: 40px; }
@@ -132,23 +155,15 @@
             .btn { width: 100%; box-sizing: border-box; justify-content: center; }
             footer { height: auto; padding: 20px; }
         }
-    </style>
-    <!-- Yandex.RTB -->
-        <script>window.yaContextCb=window.yaContextCb||[]</script>
-        <script src="https://yandex.ru/ads/system/context.js" async>
-    </script>
-</head>
-    
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CZR66HH8ZK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-CZR66HH8ZK');
-</script>
+        /* --- ПЕЧАТЬ --- */
+        @media print {
+            .ad-container { display: none !important; }
+        }
+    </style>
+</head>
 <body>
+    <noscript><div><img src="https://mc.yandex.ru/watch/106467293" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
     <header>
         <div class="header-container">
@@ -189,9 +204,22 @@
             </a>
         </div>
 
+        <!-- Рекламный блок РСЯ -->
+        <div class="ad-container">
+            <!-- Yandex.RTB R-A-20630285-1 -->
+            <div id="yandex_rtb_R-A-20630285-1" style="width: 100%;"></div>
+            <script>
+            window.yaContextCb.push(() => {
+                Ya.Context.AdvManager.render({
+                    "blockId": "R-A-20630285-1",
+                    "renderTo": "yandex_rtb_R-A-20630285-1"
+                })
+            })
+            </script>
+        </div>
+
         <h2>🔤 Прописи по буквам (А-Я)</h2>
-        <div class="alphabet-grid" id="grid">
-            </div>
+        <div class="alphabet-grid" id="grid"></div>
     </main>
 
     <footer>
@@ -206,10 +234,10 @@
 
             letters.split('').forEach(char => {
                 const a = document.createElement('a');
-                
+
                 const singleLine = `${char} ${char.toLowerCase()}  ${char} ${char.toLowerCase()}  ${char} ${char.toLowerCase()}  ${char} ${char.toLowerCase()}`;
                 const fullPageText = new Array(12).fill(singleLine).join('\n');
-                
+
                 a.href = `generator.html?text=${encodeURIComponent(fullPageText)}`;
                 a.className = 'letter-card';
                 a.innerHTML = `<div class="letter-big">${char}</div><div class="letter-label">Печать</div>`;
